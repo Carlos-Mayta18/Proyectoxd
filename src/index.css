@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --brand: #1e3a5f;
+  --brand-hover: #172e4c;
+  --brand-soft: rgba(30, 58, 95, 0.09);
+  --brand-softer: rgba(30, 58, 95, 0.045);
+  --brand-border: rgba(30, 58, 95, 0.22);
+  --brand-ring: rgba(30, 58, 95, 0.24);
+  --brand-ink: #ffffff;
+
+  --surface-canvas: #fafaf9;
+  --surface-rail: #f4f4f3;
+  --surface-card: #ffffff;
+  --surface-subtle: #f7f7f6;
+  --border-hairline: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.14);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --surface-canvas: #0b0c10;
+  --surface-rail: #101217;
+  --surface-card: #151820;
+  --surface-subtle: #1b1f29;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: #111827;
+    caret-color: var(--brand);
+  }
+
+  html.dark body {
+    color: #f3f4f6;
+  }
+
+  ::selection {
+    background-color: var(--brand-soft);
+    color: var(--brand);
+  }
+
+  .dark ::selection {
+    background-color: var(--brand-border);
+    color: #ffffff;
+  }
+
+  /* Subtle refined scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(100, 116, 139, 0.24);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(100, 116, 139, 0.42);
+  }
+}
+
+/* Typography utilities */
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified Precision Surfaces */
+.erp-surface {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035);
+}
+
+.dark .erp-surface {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.erp-surface-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Brand Actions & Accents */
+.btn-brand {
+  background-color: var(--brand);
+  color: var(--brand-ink);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    background-color 150ms ease,
+    transform 140ms var(--ease-out),
+    box-shadow 150ms ease,
+    opacity 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-brand:hover:not(:disabled) {
+    background-color: var(--brand-hover);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+}
+
+.btn-brand:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.btn-press {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.text-brand {
+  color: var(--brand);
+}
+
+.bg-brand {
+  background-color: var(--brand);
+}
+
+.bg-brand-soft {
+  background-color: var(--brand-soft);
+}
+
+.bg-brand-softer {
+  background-color: var(--brand-softer);
+}
+
+.border-brand-soft {
+  border-color: var(--brand-border);
+}
+
+.ring-brand:focus-visible,
+.ring-brand:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-ring);
+}
+
+/* Purposeful GPU-only Motion (transform & opacity only, < 250ms) */
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-enter {
+  animation: viewEnter 190ms var(--ease-out) both;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-backdrop {
+  animation: backdropEnter 160ms var(--ease-out) both;
+}
+
+.modal-panel {
+  transform-origin: center;
+  animation: modalEnter 210ms var(--ease-out) both;
+}
+
+.toast-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleY(0.15);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.chart-bar {
+  transform-origin: bottom;
+  animation: barGrow 360ms var(--ease-out) both;
+}
+
+/* POS interactive card hover gated to fine pointers */
+.pos-card {
+  transition:
+    transform 150ms var(--ease-out),
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pos-card:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+  .dark .pos-card:hover:not(:disabled) {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.pos-card:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Density helpers driven by CMS */
+[data-density="compact"] .erp-cell {
+  padding-top: 0.48rem;
+  padding-bottom: 0.48rem;
+}
+
+[data-density="comfortable"] .erp-cell {
+  padding-top: 0.78rem;
+  padding-bottom: 0.78rem;
+}
+
+/* Accessibility: gentler motion for prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .view-enter,
+  .modal-panel,
+  .chart-bar {
+    animation-duration: 120ms;
+    animation-name: backdropEnter;
+  }
+  .btn-brand:active:not(:disabled),
+  .btn-press:active:not(:disabled),
+  .pos-card:active:not(:disabled),
+  .pos-card:hover:not(:disabled) {
+    transform: none;
+  }
+  .toast-item {
+    transform: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
